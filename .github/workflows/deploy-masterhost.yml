@@ -1,0 +1,50 @@
+name: Deploy to Masterhost
+
+# Цепочка: push в main -> GitHub Actions собирает Astro -> выгрузка dist/ на Masterhost (33navesa.ru/www)
+# Секреты (Settings -> Secrets and variables -> Actions):
+#   MASTERHOST_FTP_HOST, MASTERHOST_FTP_USER, MASTERHOST_FTP_PASS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-masterhost
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Проверки сборки
+        run: |
+          node scripts/check-links.cjs
+          node scripts/check-redirects.cjs
+
+      - name: Deploy dist/ -> 33navesa.ru/www
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.MASTERHOST_FTP_HOST }}
+          username: ${{ secrets.MASTERHOST_FTP_USER }}
+          password: ${{ secrets.MASTERHOST_FTP_PASS }}
+          protocol: ftp
+          port: 21
+          local-dir: ./dist/
+          server-dir: ./33navesa.ru/www/
+          dangerous-clean-slate: false
+          exclude: |
+            **/demo/**
+            **/.DS_Store
+          timeout: 120000
