@@ -4,6 +4,9 @@
 
 RewriteEngine On
 
+# ACME http-01: проверочные файлы отдавать без редиректа на HTTPS
+RewriteRule ^\.well-known/acme-challenge/ - [L]
+
 # HTTPS + без www (каноника: https://33navesa.ru)
 # Фронт Masterhost терминирует TLS и проксирует на Apache по http — для Apache
 # %{HTTPS} всегда off, поэтому различаем по заголовку X-Forwarded-Port:
