@@ -34,17 +34,9 @@ jobs:
           node scripts/check-redirects.cjs
 
       - name: Deploy dist/ -> 33navesa.ru/www
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.MASTERHOST_FTP_HOST }}
-          username: ${{ secrets.MASTERHOST_FTP_USER }}
-          password: ${{ secrets.MASTERHOST_FTP_PASS }}
-          protocol: ftp
-          port: 21
-          local-dir: ./dist/
-          server-dir: ./33navesa.ru/www/
-          dangerous-clean-slate: false
-          exclude: |
-            **/demo/**
-            **/.DS_Store
-          timeout: 120000
+        run: python3 scripts/ftp_deploy.py
+        env:
+          FTP_HOST: ${{ secrets.MASTERHOST_FTP_HOST }}
+          FTP_USER: ${{ secrets.MASTERHOST_FTP_USER }}
+          FTP_PASS: ${{ secrets.MASTERHOST_FTP_PASS }}
+          REMOTE_DIR: /33navesa.ru/www
