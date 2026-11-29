@@ -5,7 +5,28 @@
 (function () {
   var ENDPOINT = "https://api.web3forms.com/submit";
   var ACCESS_KEY = "081e039c-978d-4197-8c9a-68947e22fc5e"; // публичный ключ формы 33navesa
+  // Дублирование заявки в Telegram (клиентская отправка: edge-функции на хостинге не исполняются).
+  var TG_TOKEN = "9115714274:AAGdr7RoWLY10ZbL_TqByfZmqKdJsNkLF2o";
+  var TG_CHAT = "604182260";
   var overlay = null;
+
+  function sendToTelegram(p) {
+    if (!TG_TOKEN) return;
+    var lines = [
+      "🔔 Новая заявка — 33navesa.ru",
+      "👤 " + (p.from_name || "—"),
+      "📞 " + (p.phone || "—"),
+      "📄 " + (p.form || "—"),
+      "🔗 Страница: " + (p.page || "—")
+    ];
+    if (p.email) lines.push("✉️ " + p.email);
+    if (p.message) lines.push("💬 " + p.message);
+    fetch("https://api.telegram.org/bot" + TG_TOKEN + "/sendMessage", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: TG_CHAT, text: lines.join("\n") })
+    }).catch(function () {});
+  }
 
   function normPhone(raw) {
     var d = String(raw || "").replace(/\D/g, "");
@@ -121,6 +142,29 @@
     var fio = form.querySelector('input[name="fio"]');
     var subject = form.querySelector('input[name="subject"]');
     var submitBtn = form.querySelector('[type="submit"]');
+    var comment = form.querySelector('[name="comment"]');
+    var email = form.querySelector('input[type="email"]');
+    var files = form.querySelector('input[type="file"]');
+
+    function payload(d) {
+      var p = {
+        access_key: ACCESS_KEY,
+        subject: "Заявка на замер — 33navesa.ru",
+        from_name: fio && fio.value ? fio.value : "Форма с сайта",
+        phone: "+" + d,
+        page: window.location.pathname,
+        form: subject ? subject.value : document.title
+      };
+      if (email && email.value) p.email = email.value;
+      if (comment && comment.value) p.message = comment.value;
+      if (files && files.files && files.files.length) {
+        p.attachments = Array.prototype.slice.call(files.files).map(function (f) {
+          return { name: f.name, size: f.size };
+        }).map(function (f) { return f.name + " (" + Math.round(f.size / 1024) + " КБ)"; }).join(", ");
+        p.message = (p.message || "") + "\n\n[Файлы приложены к форме, но не переданы: " + p.attachments + "]";
+      }
+      return p;
+    }
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -140,18 +184,12 @@
       fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          access_key: ACCESS_KEY,
-          subject: "Заявка на замер — 33navesa.ru",
-          from_name: fio && fio.value ? fio.value : "Форма с сайта",
-          phone: "+" + d,
-          page: window.location.pathname,
-          form: subject ? subject.value : document.title
-        })
+        body: JSON.stringify(payload(d))
       }).then(function (r) {
         return r.json().then(function (j) { return { s: r.status, j: j }; });
       }).then(function (res) {
         if (res.j && res.j.success) {
+          sendToTelegram(payload(d));
           closeModal();
           form.reset();
           if (submitBtn) { submitBtn.disabled = false; submitBtn.value = submitBtn.getAttribute("data-label") || "Отправить"; }
@@ -177,7 +215,8 @@
       });
     });
     document.querySelectorAll(
-      "form.callback-form, form.callback-form2, form.home-form, form.order2-form, form.feedback-form"
+      "form.callback-form, form.callback-form2, form.home-form, form.order2-form, " +
+      "form.feedback-form, form.contacts-form"
     ).forEach(bindForm);
   }
 
