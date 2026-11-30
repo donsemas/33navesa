@@ -32,7 +32,8 @@ Redirect 301 /kontakty/dscn0079/ /kontakty/
 Redirect 301 /kozyrki/ /katalog/navesy/navesy-dlya-dachi/
 Redirect 301 /navesy/ /katalog/navesy/
 Redirect 301 /naves-dlya-avtomobilya/ /katalog/navesy/navesy-dlya-mashin/
-Redirect 301 /zabory/ /katalog/zabory/
+Redirect 301 /zabory/ /katalog/navesy/
+RedirectMatch 301 ^/katalog/zabory(/.*)?$ /katalog/navesy/
 Redirect 301 /partneram/ /
 Redirect 301 /uslugi/demontazh-2/ /uslugi/demontazh/
 Redirect 301 /uslugi/montazh-2/ /uslugi/montazh/

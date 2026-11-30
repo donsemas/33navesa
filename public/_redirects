@@ -69,4 +69,5 @@
 /uslugi/montazh-2/	/uslugi/montazh/	301
 /uslugi/zamena/	/uslugi/zamena-polikarbonata/	301
 /uslugi/zamershiki/	/uslugi/vyezd-zamershhika/	301
-/zabory/	/katalog/zabory/	301
+/zabory/	/katalog/navesy/	301
+/katalog/zabory/*	/katalog/navesy/	301
