@@ -28,6 +28,15 @@
     }).catch(function () {});
   }
 
+  // Отправка цели в Яндекс.Метрику (безопасно: если счётчик не загружен — молча пропускаем).
+  function trackGoal(goalName) {
+    try {
+      if (typeof window.ym === "function") {
+        window.ym(24802502, "reachGoal", goalName);
+      }
+    } catch (err) { /* не критично */ }
+  }
+
   function normPhone(raw) {
     var d = String(raw || "").replace(/\D/g, "");
     if (d.charAt(0) === "8") d = "7" + d.slice(1);
@@ -189,6 +198,7 @@
         return r.json().then(function (j) { return { s: r.status, j: j }; });
       }).then(function (res) {
         if (res.j && res.j.success) {
+          trackGoal("submit");
           sendToTelegram(payload(d));
           closeModal();
           form.reset();
@@ -206,6 +216,11 @@
   }
 
   function init() {
+    // Клик по номеру телефона → цель "call"
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+      if (a) trackGoal("call");
+    });
     document.querySelectorAll('a[href^="#"][data-fancybox]').forEach(function (a) {
       var id = a.getAttribute("href").slice(1);
       if (!id || a._leadBound) return;
