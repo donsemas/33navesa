@@ -2,9 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Макет 1020px на десктопе */
+/* Макет 1180px на десктопе */
 @media (min-width: 1200px) {
-  .container { max-width: 1020px !important; }
+  .container { max-width: 1180px !important; }
 }
 
 /* Цветовые блоки: поликарбонат / покраска каркаса */
