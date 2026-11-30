@@ -69,6 +69,11 @@ const ldJson = '{"@context":"https://schema.org","@graph":[{"@type":"CollectionP
 	<span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="Перейти к Фабрика навесов." href="/" class="home"><span property="name">Главная</span></a><meta property="position" content="1"></span> &gt; <span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="Перейти к архиву рубрики Каталог." href="/katalog/" class="taxonomy category"><span property="name">Каталог</span></a><meta property="position" content="2"></span> &gt; <span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="Перейти к архиву рубрики Навесы." href="/katalog/navesy/" class="taxonomy category"><span property="name">Навесы</span></a><meta property="position" content="3"></span> &gt; <span property="itemListElement" typeof="ListItem"><span property="name" class="archive taxonomy category current-item">Односкатные навесы</span><meta property="url" content="/katalog/navesy/odnoskatnye-navesy/"><meta property="position" content="4"></span></div>
 
 
+                <h2 class="odnos-title">Все односкатные навесы</h2>
+                <div class="odnos-intro">
+                    <p>На этой странице — все модели односкатных навесов, которые производят в компании. Выберите материал кровли фильтром: поликарбонат, металлопрофиль или металлочерепица. Для точного расчёта под ваш размер оставьте заявку — замер и смета бесплатны.</p>
+                </div>
+
                 <div class="odnos-filter" id="odnosFilter">
                     <button type="button" data-mat="all" class="active">Все материалы</button>
                     <button type="button" data-mat="polikarbonat">Поликарбонат</button>
@@ -186,6 +191,8 @@ const ldJson = '{"@context":"https://schema.org","@graph":[{"@type":"CollectionP
 <style is:inline>
   body.odnos-wide{background:#f2f2f4;}
   body.odnos-wide .container{max-width:1180px !important;}
+  body.odnos-wide .odnos-title{font-size:27px;line-height:1.25;margin-bottom:16px;color:#222;}
+  body.odnos-wide .odnos-intro{background:#fff;border:1px solid #e6e6ea;border-radius:12px;padding:22px;margin-bottom:22px;font-size:15.5px;line-height:1.55;color:#333;}
   body.odnos-wide .row{display:flex !important;flex-wrap:wrap !important;align-items:flex-start !important;}
   body.odnos-wide .row:has(> aside.conv-sidebar) > main{order:0 !important;width:auto !important;flex:1 1 0 !important;min-width:0 !important;}
   body.odnos-wide aside.conv-sidebar{order:0 !important;position:sticky !important;top:20px !important;width:320px !important;flex:0 0 320px !important;align-self:flex-start !important;margin:0 !important;padding-top:0 !important;}
