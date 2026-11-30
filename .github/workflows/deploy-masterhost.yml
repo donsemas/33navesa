@@ -40,3 +40,5 @@ jobs:
           FTP_USER: ${{ secrets.MASTERHOST_FTP_USER }}
           FTP_PASS: ${{ secrets.MASTERHOST_FTP_PASS }}
           REMOTE_DIR: /33navesa.ru/www
+          # Файлы темы, которые всегда заливаются заново (резюме по размеру их не ловит)
+          FORCE_UPLOAD: /wp-content/themes/naves/style.css,/wp-content/themes/naves/css/media.css

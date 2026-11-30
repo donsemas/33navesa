@@ -2,7 +2,9 @@
 # -*- coding: utf-8 -*-
 """Деплой dist/ на Masterhost по FTP (CI). Параметры из env:
 FTP_HOST, FTP_USER, FTP_PASS, REMOTE_DIR (например /33navesa.ru/www).
-Пропускает файлы, уже залитые с тем же размером (резюме)."""
+Пропускает файлы, уже залитые с тем же размером (резюме).
+FORCE_UPLOAD: список относительных путей (от dist, через запятую),
+которые заливаются ВСЕГДА, даже если размер совпал."""
 import os
 import sys
 import time
@@ -64,6 +66,8 @@ def main():
     existing = remote_index(ftp)
     print("На сервере уже:", len(existing), "файлов")
 
+    force = {x for x in os.environ.get("FORCE_UPLOAD", "").split(",") if x.strip()}
+
     uploaded = skipped = failures = 0
     for root, dirs, files in os.walk(LOCAL):
         rel = os.path.relpath(root, LOCAL)
@@ -79,7 +83,7 @@ def main():
                 lsize = os.path.getsize(local_path)
             except Exception:
                 continue
-            if remote_path in existing and existing[remote_path] == str(lsize):
+            if remote_path in existing and existing[remote_path] == str(lsize) and remote_path not in force:
                 skipped += 1
                 continue
             try:
