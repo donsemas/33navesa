@@ -44,6 +44,22 @@ const ldJson = '{"@context":"https://schema.org","@graph":[{"@type":"CollectionP
 </head>
 <body class="odnos-wide">
   <Header />
+
+  <div class="odnos-hero">
+    <div class="wrap">
+      <span class="eyebrow">Москва и область · монтаж за 1 день</span>
+      <h1>Односкатные <span>навесы</span></h1>
+      <p class="sub">Бесплатный замер и точная смета за 15 минут. Гарантия 10 лет, установка за 1–2 дня.</p>
+      <div class="cta-row">
+        <a class="btn" href="#callback">Вызвать замерщика — 0 ₽</a>
+        <a class="btn ghost" href="/cena/">Калькулятор</a>
+      </div>
+      <ul class="trust">
+        <li>Замер — бесплатно</li><li>Смета за 15 минут</li><li>Гарантия 10 лет</li>
+      </ul>
+    </div>
+  </div>
+
   <div class="content">
     <div class="container">
         <div class="row">
@@ -51,8 +67,6 @@ const ldJson = '{"@context":"https://schema.org","@graph":[{"@type":"CollectionP
             <main>
                 <div class="breadcrumbs" typeof="BreadcrumbList" vocab="http://schema.org/">
 	<span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="Перейти к Фабрика навесов." href="/" class="home"><span property="name">Главная</span></a><meta property="position" content="1"></span> &gt; <span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="Перейти к архиву рубрики Каталог." href="/katalog/" class="taxonomy category"><span property="name">Каталог</span></a><meta property="position" content="2"></span> &gt; <span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="Перейти к архиву рубрики Навесы." href="/katalog/navesy/" class="taxonomy category"><span property="name">Навесы</span></a><meta property="position" content="3"></span> &gt; <span property="itemListElement" typeof="ListItem"><span property="name" class="archive taxonomy category current-item">Односкатные навесы</span><meta property="url" content="/katalog/navesy/odnoskatnye-navesy/"><meta property="position" content="4"></span></div>
-
-                <h1>Односкатные навесы</h1>
 
                 <div class="cat__offer">
                     <p>Бесплатный замер и точная смета за 15 минут. Гарантия 10 лет, установка за 1–2 дня.</p>
@@ -174,10 +188,21 @@ const ldJson = '{"@context":"https://schema.org","@graph":[{"@type":"CollectionP
 </div>
 
 <style is:inline>
-  body.odnos-wide .container{max-width:1240px !important;}
+  body.odnos-wide .container{max-width:1180px !important;}
   body.odnos-wide .row{align-items:flex-start;}
   body.odnos-wide aside.conv-sidebar{position:sticky;top:20px;align-self:flex-start;}
   body.odnos-wide .conv-fixed{position:sticky;top:20px;}
+    body.odnos-wide .odnos-hero{background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.6)),url('/uploads/2021/05/navesy-odnoskatnye.webp') center/cover;color:#fff;padding:64px 0 56px;}
+  body.odnos-wide .odnos-hero .eyebrow{display:inline-block;background:rgba(255,255,255,.14);border-left:3px solid #f26522;padding:6px 14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:16px;}
+  body.odnos-wide .odnos-hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;text-transform:uppercase;font-weight:800;margin-bottom:14px;}
+  body.odnos-wide .odnos-hero h1 span{color:#fb923c;}
+  body.odnos-wide .odnos-hero p.sub{font-size:18px;color:rgba(255,255,255,.92);max-width:640px;}
+  body.odnos-wide .odnos-hero .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px;}
+  body.odnos-wide .odnos-hero .btn{display:inline-flex;align-items:center;gap:8px;background:#f26522;color:#fff;font-weight:700;font-size:16px;padding:13px 26px;border-radius:8px;text-decoration:none;box-shadow:0 10px 28px rgba(249,115,22,.38);}
+  body.odnos-wide .odnos-hero .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.55);box-shadow:none;}
+  body.odnos-wide .odnos-hero .trust{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:18px;list-style:none;font-size:14.5px;color:rgba(255,255,255,.88);}
+  body.odnos-wide .odnos-hero .trust li{padding-left:22px;position:relative;}
+  body.odnos-wide .odnos-hero .trust li::before{content:"";position:absolute;left:0;top:2px;width:13px;height:7px;border-left:2.5px solid #f26522;border-bottom:2.5px solid #f26522;transform:rotate(-45deg);}
   body.odnos-wide .odnos-filter{display:flex;flex-wrap:nowrap;gap:8px;margin:22px 0;position:sticky;top:12px;z-index:6;background:#fff;padding:12px;border-radius:12px;border:1px solid #e5e5e5;box-shadow:0 4px 14px rgba(0,0,0,.06);overflow-x:auto;white-space:nowrap;}
   body.odnos-wide .odnos-filter button{flex:0 0 auto;}
   body.odnos-wide .odnos-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));}
