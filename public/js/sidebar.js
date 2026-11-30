@@ -28,6 +28,30 @@
     return d.slice(0, 11);
   }
 
+  // Дублирование заявки в Telegram + цель Метрики (как в lead.js).
+  var TG_TOKEN = "9115714274:AAGdr7RoWLY10ZbL_TqByfZmqKdJsNkLF2o";
+  var TG_CHAT = "604182260";
+  function sendToTelegram(d, page) {
+    if (!TG_TOKEN) return;
+    var lines = [
+      "🔔 Новая заявка — 33navesa.ru (сайдбар)",
+      "📞 +" + d,
+      "🔗 Страница: " + (page || "—")
+    ];
+    fetch("https://api.telegram.org/bot" + TG_TOKEN + "/sendMessage", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: TG_CHAT, text: lines.join("\n") })
+    }).catch(function () {});
+  }
+  function trackGoal(goalName) {
+    try {
+      if (typeof window.ym === "function") {
+        window.ym(24802502, "reachGoal", goalName);
+      }
+    } catch (err) { /* не критично */ }
+  }
+
   function maskPhone(input) {
     // Маска +7 (___) ___-__-__: цифры группируются при вводе, формат виден сразу.
     // Одно стирание = минус одна цифра: если стёрли скобку/дефис (цифр не убавилось),
@@ -100,6 +124,8 @@
         return r.json().then(function (j) { return { s: r.status, j: j }; });
       }).then(function (res) {
         if (res.j && res.j.success) {
+          trackGoal("submit");
+          sendToTelegram(d, window.location.pathname);
           root.innerHTML = '<div class="conv-title">Спасибо!</div>' +
           '<p class="conv-micro">Заявка принята, мы перезвоним вам через двадцать минут.</p>';
         } else {
