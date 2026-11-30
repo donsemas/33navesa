@@ -66,7 +66,7 @@ def main():
     existing = remote_index(ftp)
     print("На сервере уже:", len(existing), "файлов")
 
-    force = {x for x in os.environ.get("FORCE_UPLOAD", "").split(",") if x.strip()}
+    force = {x.lstrip("/") for x in os.environ.get("FORCE_UPLOAD", "").split(",") if x.strip()}
 
     uploaded = skipped = failures = 0
     for root, dirs, files in os.walk(LOCAL):
@@ -83,7 +83,8 @@ def main():
                 lsize = os.path.getsize(local_path)
             except Exception:
                 continue
-            if remote_path in existing and existing[remote_path] == str(lsize) and remote_path not in force:
+            rel_local = f if rel == "." else rel.replace(os.sep, "/") + "/" + f
+            if remote_path in existing and existing[remote_path] == str(lsize) and rel_local not in force:
                 skipped += 1
                 continue
             try:
