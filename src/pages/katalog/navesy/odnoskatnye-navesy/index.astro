@@ -235,6 +235,7 @@ const ldJson = '{"@context":"https://schema.org","@graph":[{"@type":"CollectionP
   body.odnos-wide .odnos-filter{display:flex;flex-wrap:nowrap;gap:8px;margin:22px 0;position:sticky;top:12px;z-index:6;background:#fff;padding:12px;border-radius:12px;border:1px solid #e5e5e5;box-shadow:0 4px 14px rgba(0,0,0,.06);overflow-x:auto;white-space:nowrap;}
   body.odnos-wide .odnos-filter button{flex:0 0 auto;}
   body.odnos-wide .odnos-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));}
+  #odnosGrid{scroll-margin-top:90px;}
   .odnos-filter button{border:1px solid #e5e5e5;background:#fff;padding:9px 16px;border-radius:20px;font-size:14px;font-weight:600;cursor:pointer;color:#222;transition:all .15s;}
   .odnos-filter button:hover{border-color:#f26522;}
   .odnos-filter button.active{background:#f26522;border-color:#f26522;color:#fff;}
@@ -294,13 +295,33 @@ const ldJson = '{"@context":"https://schema.org","@graph":[{"@type":"CollectionP
         m.classList.toggle('show', mat !== 'all' && m.getAttribute('data-mat') === mat);
       });
     }
+    // Прокрутка к сетке фото: фильтр sticky всегда виден сверху,
+    // поэтому скроллить нужно к сетке, чтобы фото встали сразу под ним.
+    // Скроллим только если сетка не полностью видна; smooth со страховкой
+    function scrollToGrid() {
+      var grid = document.getElementById('odnosGrid');
+      if (!grid) return;
+      var r = grid.getBoundingClientRect();
+      var vh = window.innerHeight;
+      if (r.top >= 0 && r.bottom <= vh) return; // уже вся видна — не трогаем
+      var startY = window.scrollY;
+      try {
+        grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (e) {
+        grid.scrollIntoView(true);
+      }
+      // Страховка: если smooth не начался — мгновенно, без зависания
+      setTimeout(function () {
+        if (Math.abs(window.scrollY - startY) < 5) {
+          grid.scrollIntoView(true);
+        }
+      }, 350);
+    }
     btns.forEach(function (b) {
       b.addEventListener('click', function () {
         var mat = b.getAttribute('data-mat');
         show(mat);
-        // Прокрутка к фильтру: отфильтрованные фото встают сразу под ним
-        var flt = document.getElementById('odnosFilter');
-        if (flt) flt.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        scrollToGrid();
         // Сохраняем состояние в адресе, чтобы ссылку можно было переслать
         if (history.replaceState) {
           history.replaceState(null, '', mat === 'all' ? location.pathname : '#' + mat);
@@ -317,10 +338,7 @@ const ldJson = '{"@context":"https://schema.org","@graph":[{"@type":"CollectionP
       var initBtn = document.querySelector('.odnos-filter button[data-mat="' + initMat + '"]');
       if (initBtn) {
         show(initMat);
-        setTimeout(function () {
-          var flt = document.getElementById('odnosFilter');
-          if (flt) flt.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 80);
+        setTimeout(scrollToGrid, 80);
       }
     }
 
