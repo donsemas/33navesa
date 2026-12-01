@@ -350,18 +350,18 @@ body.is-home .catalog-navigation__list > li > a:hover { background: #2D3E53; col
 @keyframes pwa-pop { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; } }
 
 /* Тултип-пояснение (офлайн-версия) */
-.pwa-tip { position: absolute; left: 50%; bottom: calc(100% + 12px); transform: translateX(-50%) translateY(6px);
+.pwa-tip { position: absolute; left: 12px; bottom: calc(100% + 12px); transform: translateY(6px);
   width: 240px; background: #20242b; color: #f2f2f4; border-radius: 12px; padding: 11px 13px;
   font-size: 12px; line-height: 1.5; box-shadow: 0 16px 40px -12px rgba(10,12,20,.45);
   opacity: 0; visibility: hidden; transition: opacity .22s ease, transform .22s ease, visibility .22s;
   pointer-events: none; z-index: 50; text-align: left; white-space: normal; }
-.pwa-tip::after { content: ""; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+.pwa-tip::after { content: ""; position: absolute; top: 100%; left: 18px; transform: translateX(-50%);
   border: 7px solid transparent; border-top-color: #20242b; }
 .pwa-tip b { display: block; font-size: 12.5px; margin-bottom: 3px; }
 .pwa-tip span { display: block; color: #c9ced6; }
 .pwa-install-btn:hover .pwa-tip,
 .pwa-install-btn:focus-visible .pwa-tip,
-.pwa-install-btn.tip-visible .pwa-tip { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.pwa-install-btn.tip-visible .pwa-tip { opacity: 1; visibility: visible; transform: translateY(0); }
 
 /* Кружок «?» — тап на мобильных */
 .pwa-q { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px;
