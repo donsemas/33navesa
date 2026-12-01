@@ -268,7 +268,13 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.classList.toggle('tip-visible'); }
     });
   }
-  window.addEventListener('appinstalled', function(){ btn.classList.remove('show'); btn.hidden = true; });
+  window.addEventListener('appinstalled', function(){
+    // Цель Метрики: фактическая установка PWA («скачал приложение»)
+    try {
+      if (typeof window.ym === 'function') { window.ym(24802502, 'reachGoal', 'pwa_install'); }
+    } catch (e) {}
+    btn.classList.remove('show'); btn.hidden = true;
+  });
 })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" defer></script>
