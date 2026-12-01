@@ -60,6 +60,7 @@ aside.conv-sidebar { padding-top: 20px; }
 .conv-link.active { background: #f26522; color: #fff; font-weight: 700; }
 .conv-trust div { padding: 4px 0; font-size: 14px; }
 @media (max-width: 1199px) {
+  .row:has(> aside.conv-sidebar) { display: flex; flex-direction: column; align-items: stretch; }
   .row:has(> aside.conv-sidebar) > main { order: 1; width: 100%; }
   aside.conv-sidebar { position: static; width: 100%; order: 2; display: block; margin-top: 20px; padding-top: 0; }
   .conv-fixed { position: static; width: 100%; max-height: none; overflow: visible; }
