@@ -84,7 +84,10 @@ def main():
             except Exception:
                 continue
             rel_local = f if rel == "." else rel.replace(os.sep, "/") + "/" + f
-            if remote_path in existing and existing[remote_path] == str(lsize) and rel_local not in force:
+            # HTML всегда заливаем заново: сравнение по размеру пропустит файл,
+            # если новый и старый случайно совпали по размеру (напр. index.html)
+            always = rel_local.endswith(".html") or rel_local in force
+            if remote_path in existing and existing[remote_path] == str(lsize) and not always:
                 skipped += 1
                 continue
             try:
