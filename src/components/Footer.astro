@@ -234,8 +234,10 @@
  <script src="/js/related-slider.js?v=2" defer></script>
 <script src="/js/lead.js?v=7" defer></script>
 <button id="pwaInstallBtn" class="pwa-install-btn" aria-label="Установить приложение" hidden>
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-  <span>Установить на рабочий стол</span>
+  <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+  <span class="t"><b>Установить</b><span>на рабочий стол</span></span>
+  <span class="pwa-q" role="button" tabindex="0" aria-label="Что это?">?</span>
+  <span class="pwa-tip" role="tooltip"><b>Офлайн-версия сайта</b><span>Установите на компьютер или телефон — откроется как отдельное приложение и будет работать даже без интернета.</span></span>
 </button>
 <script>
 (function(){
@@ -246,6 +248,9 @@
   var deferred = null;
   window.addEventListener('beforeinstallprompt', function(e){
     e.preventDefault(); deferred = e; btn.hidden = false; btn.classList.add('show');
+    // Авто-показ пояснения на первые 5 секунд
+    btn.classList.add('tip-visible');
+    setTimeout(function(){ btn.classList.remove('tip-visible'); }, 5000);
   });
   btn.addEventListener('click', function(){
     if (!deferred) return;
@@ -255,6 +260,14 @@
       deferred = null;
     });
   });
+  // Тап/фокус по «?» — показывает пояснение
+  var q = btn.querySelector('.pwa-q');
+  if (q) {
+    q.addEventListener('click', function(e){ e.stopPropagation(); btn.classList.toggle('tip-visible'); });
+    q.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.classList.toggle('tip-visible'); }
+    });
+  }
   window.addEventListener('appinstalled', function(){ btn.classList.remove('show'); btn.hidden = true; });
 })();
 </script>
