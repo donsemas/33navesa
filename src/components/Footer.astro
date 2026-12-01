@@ -246,11 +246,31 @@
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
   if (!btn || standalone) return;
   var deferred = null;
-  window.addEventListener('beforeinstallprompt', function(e){
-    e.preventDefault(); deferred = e; btn.hidden = false; btn.classList.add('show');
-    // Авто-показ пояснения на первые 5 секунд
+  // Подсказка показывается один раз; дальше плашка моргает каждые 30 секунд
+  var tipKey = 'pwa_tip_shown_v1';
+  var blinkTimer = null;
+  function showTipOnce() {
+    try {
+      if (localStorage.getItem(tipKey)) return;
+      localStorage.setItem(tipKey, '1');
+    } catch (e) {}
     btn.classList.add('tip-visible');
     setTimeout(function(){ btn.classList.remove('tip-visible'); }, 5000);
+  }
+  function blink() {
+    btn.classList.remove('blink');
+    void btn.offsetWidth;
+    btn.classList.add('blink');
+  }
+  function startBlink() {
+    if (blinkTimer) return;
+    setTimeout(function(){ blink(); }, 30000);
+    blinkTimer = setInterval(blink, 30000);
+  }
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred = e; btn.hidden = false; btn.classList.add('show');
+    showTipOnce();
+    startBlink();
   });
   btn.addEventListener('click', function(){
     if (!deferred) return;

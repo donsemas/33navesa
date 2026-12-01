@@ -350,6 +350,15 @@ body.is-home .catalog-navigation__list > li > a:hover { background: #2D3E53; col
 .pwa-install-btn.show { display: inline-flex; animation: pwa-pop .35s ease; }
 @keyframes pwa-pop { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; } }
 
+/* Моргание плашки каждые 30 секунд (согласовано с владельцем) */
+.pwa-install-btn.blink { animation: pwa-blink .8s ease; }
+@keyframes pwa-blink {
+  0% { filter: brightness(1); }
+  30% { filter: brightness(2.2); }
+  60% { filter: brightness(.75); }
+  100% { filter: brightness(1); }
+}
+
 /* Тултип-пояснение (офлайн-версия) */
 .pwa-tip { position: absolute; left: 12px; bottom: calc(100% + 12px); transform: translateY(6px);
   width: 240px; background: #20242b; color: #f2f2f4; border-radius: 12px; padding: 11px 13px;
@@ -379,4 +388,5 @@ body.is-home .catalog-navigation__list > li > a:hover { background: #2D3E53; col
 @media (prefers-reduced-motion: reduce) {
   .pwa-install-btn.show { animation: none; }
   .pwa-install-btn { transition: none; }
+  .pwa-install-btn.blink { animation: none; }
 }
