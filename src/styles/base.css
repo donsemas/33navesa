@@ -203,10 +203,15 @@ footer { margin-top: 0 !important; }
 .catalog-navigation__list > li > a { white-space: nowrap !important; }
 .intent-nav { padding: 34px 0 8px; }
 .intent-nav__title { text-align: center; font-size: 28px; margin: 0 0 22px; }
+/* Главная: 4 карточки «Выберите навес» — в один ряд на десктопе */
+.intent-nav .box { -ms-flex: 0 0 25%; flex: 0 0 25%; max-width: 25%; }
 @media (max-width: 767px) {
   .intent-nav { padding: 24px 0 4px; }
   .intent-nav__title { font-size: 21px; margin-bottom: 16px; }
-  .intent-nav .box { width: 50%; }
+  .intent-nav .box { -ms-flex: 0 0 50%; flex: 0 0 50%; max-width: 50%; }
+}
+@media (max-width: 575px) {
+  .intent-nav .box { -ms-flex: 0 0 100%; flex: 0 0 100%; max-width: 100%; }
 }
 
 /* Бургер в верхней строке шапки, тёмной полосы nav-mob больше нет */
