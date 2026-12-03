@@ -42,3 +42,11 @@ jobs:
           REMOTE_DIR: /33navesa.ru/www
           # Файлы темы, которые всегда заливаются заново (резюме по размеру их не ловит)
           FORCE_UPLOAD: /wp-content/themes/naves/style.css,/wp-content/themes/naves/css/media.css
+
+      - name: Remove deleted files from remote (FTP)
+        run: python3 scripts/ftp_delete_paths.py
+        env:
+          FTP_HOST: ${{ secrets.MASTERHOST_FTP_HOST }}
+          FTP_USER: ${{ secrets.MASTERHOST_FTP_USER }}
+          FTP_PASS: ${{ secrets.MASTERHOST_FTP_PASS }}
+          REMOTE_DIR: /33navesa.ru/www
