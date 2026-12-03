@@ -202,16 +202,23 @@ footer { margin-top: 0 !important; }
 .catalog-navigation__list > li { display: block !important; width: 100% !important; float: none !important; }
 .catalog-navigation__list > li > a { white-space: nowrap !important; }
 .intent-nav { padding: 34px 0 8px; }
-.intent-nav__title { text-align: center; font-size: 28px; margin: 0 0 22px; }
+.intent-nav__title { text-align: center; font-size: 30px; line-height: 40px; margin: 0 0 44px; }
 /* Главная: 4 карточки «Выберите навес» — в один ряд на десктопе */
 .intent-nav .box { -ms-flex: 0 0 25%; flex: 0 0 25%; max-width: 25%; }
 @media (max-width: 767px) {
   .intent-nav { padding: 24px 0 4px; }
-  .intent-nav__title { font-size: 21px; margin-bottom: 16px; }
+  .intent-nav__title { margin-bottom: 16px; }
   .intent-nav .box { -ms-flex: 0 0 50%; flex: 0 0 50%; max-width: 50%; }
 }
 @media (max-width: 575px) {
+  .intent-nav__title { font-size: 20px; line-height: 28px; }
   .intent-nav .box { -ms-flex: 0 0 100%; flex: 0 0 100%; max-width: 100%; }
+}
+
+/* Заголовок «Преимущества премиум навесов» — под размер «Наше производство» (30/20px) */
+.benifit h3 { font-size: 30px; line-height: 40px; margin-bottom: 44px; }
+@media (max-width: 575px) {
+  .benifit h3 { font-size: 20px; line-height: 28px; }
 }
 
 /* Бургер в верхней строке шапки, тёмной полосы nav-mob больше нет */
