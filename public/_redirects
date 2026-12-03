@@ -71,3 +71,6 @@
 /uslugi/zamershiki/	/uslugi/vyezd-zamershhika/	301
 /zabory/	/katalog/navesy/	301
 /katalog/zabory/*	/katalog/navesy/	301
+/besedki/	/katalog/navesy/	301
+/katalog/besedki/	/katalog/navesy/	301
+/katalog/besedki/*	/katalog/navesy/	301

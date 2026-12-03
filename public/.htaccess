@@ -34,6 +34,9 @@ Redirect 301 /navesy/ /katalog/navesy/
 Redirect 301 /naves-dlya-avtomobilya/ /katalog/navesy/navesy-dlya-mashin/
 Redirect 301 /zabory/ /katalog/navesy/
 RedirectMatch 301 ^/katalog/zabory(/.*)?$ /katalog/navesy/
+Redirect 301 /besedki/ /katalog/navesy/
+RedirectMatch 301 ^/katalog/besedki(/.*)?$ /katalog/navesy/
+
 Redirect 301 /partneram/ /
 Redirect 301 /uslugi/demontazh-2/ /uslugi/demontazh/
 Redirect 301 /uslugi/montazh-2/ /uslugi/montazh/
@@ -45,8 +48,6 @@ Redirect 301 /katalog/navesy/navesy-iz-polikarbonata-dlya-mangala/ /katalog/nave
 Redirect 301 /katalog/navesy/metallicheskie-navesy/metallicheskie-navesy-dlya-mangala/ /katalog/navesy/metallicheskie-navesy/
 Redirect 301 /katalog/navesy/metallicheskie-navesy/metallicheskie-navesy-dlya-dachi-dlya-mangala/ /katalog/navesy/metallicheskie-navesy/
 Redirect 301 /katalog/navesy/drugie/kovanye-navesy-dlya-mangala/ /katalog/navesy/drugie/
-Redirect 301 /katalog/besedki/besedki-iz-metalla/metallicheskie-besedki-s-mangalom/ /katalog/besedki/besedki-iz-metalla/
-Redirect 301 /katalog/besedki/besedki-iz-metalla/besedki-dlya-mangala-iz-metalla/ /katalog/besedki/besedki-iz-metalla/
 
 # --- Вложенности navesy-iz-polikarbonata (точные, цели отличаются от глоба) ---
 Redirect 301 /katalog/navesy/navesy-iz-polikarbonata/navesy-iz-polikarbonata-dlya-avto/ /katalog/navesy/navesy-iz-polikarbonata-dlya-avto/
