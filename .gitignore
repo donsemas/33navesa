@@ -6,3 +6,37 @@ Thumbs.db
 .env
 *.log
 .onreza/
+
+# Локальная служебка агента (Гермес / opencode)
+.agents/
+.claude/
+.opencode/
+.playwright-mcp/
+agent/
+skills-lock.json
+preview-server.cjs
+
+# Бэкапы и временные файлы
+*.bak
+*.precompact-*
+__pycache__/
+*.pyc
+
+# Демо-превью и HTML-отчёты (локально, не на GitHub)
+demo/
+
+# Временное: неиспользуемые фото, кэш
+_unused_photos/
+cache_*.txt
+
+# Скриншоты и демо-отчёты
+reports/shots/
+reports/demo/
+
+# Исследования конкурентов (только локально, не на GitHub)
+reports/site-tree.html
+reports/site-tree-*.html
+reports/site-tree-*.md
+reports/site-tree-*.mm
+research/semantic-core-runs/33navesa-2026-10/zero-ctr-plan.csv
+
