@@ -91,12 +91,28 @@ def load_urls(args):
     if root.tag == "{http://www.sitemaps.org/schemas/sitemap/0.9}sitemapindex":
         urls = []
         for sm in root.findall("s:sitemap/s:loc", ns):
-            with urllib.request.urlopen(
-                urllib.request.Request(sm.text.strip(), headers={"User-Agent": "Mozilla/5.0"}),
-                timeout=60,
-            ) as r:
-                sub = ET.fromstring(r.read())
-            urls += [e.text.strip() for e in sub.findall("s:url/s:loc", ns)]
+            data = None
+            for attempt in range(3):
+                try:
+                    with urllib.request.urlopen(
+                        urllib.request.Request(sm.text.strip(), headers={"User-Agent": "Mozilla/5.0"}),
+                        timeout=120,
+                    ) as r:
+                        data = r.read()
+                    break
+                except Exception as e:
+                    print(f"retry {sm.text.strip()} ({attempt + 1}): {e}")
+            if not data:
+                print(f"SKIP {sm.text.strip()}")
+                continue
+            try:
+                sub = ET.fromstring(data)
+                urls += [e.text.strip() for e in sub.findall("s:url/s:loc", ns)]
+            except ET.ParseError as e:
+                import re
+                print(f"BADXML fallback regex {sm.text.strip()}: {e}")
+                urls += [m.strip() for m in re.findall(rb"<loc>(.*?)</loc>", data, re.S) and
+                         [x.decode("utf-8", "replace") for x in re.findall(rb"<loc>(.*?)</loc>", data, re.S)]]
         return urls
     return [e.text.strip() for e in root.findall("s:url/s:loc", ns)]
 
