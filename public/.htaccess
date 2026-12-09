@@ -47,7 +47,7 @@ RedirectMatch 301 ^/katalog/navesy/navesy-dlya-mangala/.*$ /katalog/navesy/
 Redirect 301 /katalog/navesy/navesy-iz-polikarbonata-dlya-mangala/ /katalog/navesy/
 Redirect 301 /katalog/navesy/metallicheskie-navesy/metallicheskie-navesy-dlya-mangala/ /katalog/navesy/metallicheskie-navesy/
 Redirect 301 /katalog/navesy/metallicheskie-navesy/metallicheskie-navesy-dlya-dachi-dlya-mangala/ /katalog/navesy/metallicheskie-navesy/
-Redirect 301 /katalog/navesy/drugie/kovanye-navesy-dlya-mangala/ /katalog/navesy/drugie/
+Redirect 301 /katalog/navesy/drugie/kovanye-navesy-dlya-mangala/ /katalog/navesy/
 
 # --- Вложенности navesy-iz-polikarbonata (точные, цели отличаются от глоба) ---
 Redirect 301 /katalog/navesy/navesy-iz-polikarbonata/navesy-iz-polikarbonata-dlya-avto/ /katalog/navesy/navesy-iz-polikarbonata-dlya-avto/
@@ -225,7 +225,7 @@ RedirectMatch 301 ^/katalog/navesy/navesy-dlya-bassejna/bassejny-s-navesom/.*$ /
 RedirectMatch 301 ^/katalog/navesy/navesy-dlya-bassejna/navesy-pod-bassejn/.*$ /katalog/navesy/navesy-dlya-bassejna/
 RedirectMatch 301 ^/katalog/navesy/navesy-dlya-mashin/navesy-pod-2-mashiny/.*$ /katalog/navesy/navesy-dlya-mashin/
 RedirectMatch 301 ^/katalog/navesy/navesy-dlya-terrasy/navesy-nad-terrasoj/.*$ /katalog/navesy/navesy-dlya-terrasy/
-RedirectMatch 301 ^/katalog/navesy/drugie/navesy-pryamye-iz-polikarbonata/.*$ /katalog/navesy/drugie/navesy-pryamye/
+RedirectMatch 301 ^/katalog/navesy/drugie/navesy-pryamye-iz-polikarbonata/.*$ /katalog/navesy/
 RedirectMatch 301 ^/katalog/navesy/navesy-dlya-bassejna/navesy-u-bassejna/.*$ /katalog/navesy/navesy-dlya-bassejna/
 RedirectMatch 301 ^/katalog/navesy/navesy-dlya-mashin/navesy-dlya-mashiny/.*$ /katalog/navesy/navesy-dlya-mashin/
 RedirectMatch 301 ^/katalog/navesy/navesy-dlya-mashin/navesy-nad-mashinoj/.*$ /katalog/navesy/navesy-dlya-mashin/
@@ -247,18 +247,18 @@ RedirectMatch 301 ^/katalog/navesy/drugie/navesy-6-na-6-odnoskatnye/.*$ /katalog
 RedirectMatch 301 ^/katalog/navesy/drugie/navesy-shirinoj-10-metrov/.*$ /katalog/navesy/razmery/navesy-shirinoj-10-metrov/
 RedirectMatch 301 ^/katalog/navesy/navesy-iz-polikarbonata-pod-avto/.*$ /katalog/navesy/navesy-dlya-mashin/
 RedirectMatch 301 ^/katalog/navesy/navesy-iz-polikarbonata-vo-dvore/.*$ /katalog/navesy/navesy-dlya-doma/
-RedirectMatch 301 ^/katalog/navesy/drugie/navesy-dlya-avtostoyanki/.*$ /katalog/navesy/drugie/navesy-dlya-parkovki/
+RedirectMatch 301 ^/katalog/navesy/drugie/navesy-dlya-avtostoyanki/.*$ /katalog/navesy/navesy-dlya-parkovki/
 RedirectMatch 301 ^/katalog/navesy/navesy-dlya-dachi-iz-metalla/.*$ /katalog/navesy/navesy-dlya-dachi/
 RedirectMatch 301 ^/katalog/navesy/navesy-ot-dozhdya-dlya-dachi/.*$ /katalog/navesy/navesy-dlya-dachi/
-RedirectMatch 301 ^/katalog/navesy/drugie/navesy-dlya-stoyanki/.*$ /katalog/navesy/drugie/navesy-dlya-parkovki/
-RedirectMatch 301 ^/katalog/navesy/drugie/navesy-nad-parkovkoj/.*$ /katalog/navesy/drugie/navesy-dlya-parkovki/
+RedirectMatch 301 ^/katalog/navesy/drugie/navesy-dlya-stoyanki/.*$ /katalog/navesy/navesy-dlya-parkovki/
+RedirectMatch 301 ^/katalog/navesy/drugie/navesy-nad-parkovkoj/.*$ /katalog/navesy/navesy-dlya-parkovki/
 RedirectMatch 301 ^/katalog/navesy/navesy-dlya-dachnogo-domika/.*$ /katalog/navesy/navesy-dlya-dachi/
 RedirectMatch 301 ^/katalog/navesy/navesy-dlya-stola-na-dache/.*$ /katalog/navesy/navesy-dlya-dachi/
 RedirectMatch 301 ^/katalog/navesy/navesy-dlya-drov-na-dachu/.*$ /katalog/navesy/navesy-dlya-dachi/
 RedirectMatch 301 ^/katalog/navesy/navesy-u-dachnogo-domika/.*$ /katalog/navesy/navesy-dlya-dachi/
 RedirectMatch 301 ^/katalog/navesy/drugie/navesy-10-na-10/.*$ /katalog/navesy/razmery/navesy-10-na-10/
 RedirectMatch 301 ^/katalog/navesy/drugie/navesy-5-metrov/.*$ /katalog/navesy/razmery/navesy-5-metrov/
-RedirectMatch 301 ^/katalog/navesy/drugie/kovka-navesov/.*$ /katalog/navesy/drugie/kovanye-navesy-iz-polikarbonata/
+RedirectMatch 301 ^/katalog/navesy/drugie/kovka-navesov/.*$ /katalog/navesy/kovanye-navesy/
 RedirectMatch 301 ^/katalog/navesy/drugie/navesy-3-na-4/.*$ /katalog/navesy/razmery/navesy-3-na-4/
 RedirectMatch 301 ^/katalog/navesy/drugie/navesy-4-na-4/.*$ /katalog/navesy/razmery/navesy-4-na-4/
 RedirectMatch 301 ^/katalog/navesy/drugie/navesy-4-na-6/.*$ /katalog/navesy/razmery/navesy-4-na-6/
@@ -268,13 +268,32 @@ RedirectMatch 301 ^/katalog/navesy/drugie/navesy-6-na-6/.*$ /katalog/navesy/razm
 RedirectMatch 301 ^/katalog/navesy/drugie/navesy-6-na-8/.*$ /katalog/navesy/razmery/navesy-6-na-8/
 RedirectMatch 301 ^/katalog/navesy/drugie/navesy-7-na-7/.*$ /katalog/navesy/razmery/navesy-7-na-7/
 RedirectMatch 301 ^/katalog/navesy/drugie/navesy-8-na-6/.*$ /katalog/navesy/razmery/navesy-8-na-6/
-RedirectMatch 301 ^/katalog/navesy/drugie/navesy-moskva/.*$ /katalog/navesy/drugie/navesy-v-moskve/
+RedirectMatch 301 ^/katalog/navesy/drugie/navesy-moskva/.*$ /katalog/navesy-v-gorodakh/naves-iz-polikarbonata-v-g-moskve/
 RedirectMatch 301 ^/katalog/navesy/navesy-dlya-barbekju/.*$ /katalog/navesy/navesy-dlya-dachi/
 RedirectMatch 301 ^/katalog/navesy/avtomobilnye-navesy/.*$ /katalog/navesy/navesy-dlya-mashin/
 RedirectMatch 301 ^/katalog/garazhi-iz-polikarbonata/.*$ /katalog/navesy/navesy-dlya-mashin/
 RedirectMatch 301 ^/katalog/navesy/drugie/avtonavesy/.*$ /katalog/navesy/navesy-dlya-mashin/
 RedirectMatch 301 ^/katalog/navesy/navesy-na-dachu/.*$ /katalog/navesy/navesy-dlya-dachi/
 RedirectMatch 301 ^/katalog/navesy/sadovye-navesy/.*$ /katalog/navesy/navesy-dlya-dachi/
+
+# --- 301: раздел «Другие» слит 09.12.2026 (16 страниц -> 4 живых раздела) ---
+RedirectMatch 301 ^/katalog/navesy/drugie/prozrachnye-navesy-iz-polikarbonata/.*$ /zakazat-naves-iz-polikarbonata/
+RedirectMatch 301 ^/katalog/navesy/drugie/navesy-dlya-bani-iz-polikarbonata/.*$ /katalog/navesy/navesy-dlya-bani/
+RedirectMatch 301 ^/katalog/navesy/drugie/ulichnye-navesy-iz-polikarbonata/.*$ /katalog/navesy/
+RedirectMatch 301 ^/katalog/navesy/drugie/kovanye-navesy-iz-polikarbonata/.*$ /katalog/navesy/kovanye-navesy/
+RedirectMatch 301 ^/katalog/navesy/drugie/navesy-dlya-musornyh-bakov/.*$ /katalog/navesy/
+RedirectMatch 301 ^/katalog/navesy/drugie/navesy-dlya-velosipedov/.*$ /katalog/navesy/
+RedirectMatch 301 ^/katalog/navesy/drugie/navesy-dlya-traktora/.*$ /katalog/navesy/
+RedirectMatch 301 ^/katalog/navesy/drugie/navesy-dlya-parkovki/.*$ /katalog/navesy/navesy-dlya-parkovki/
+RedirectMatch 301 ^/katalog/navesy/drugie/pristroennye-navesy/.*$ /katalog/navesy/pristroennye-navesy/
+RedirectMatch 301 ^/katalog/navesy/drugie/polukruglye-navesy/.*$ /katalog/navesy/arochnye-navesy/
+RedirectMatch 301 ^/katalog/navesy/drugie/navesy-pristennye/.*$ /katalog/navesy/pristroennye-navesy/
+RedirectMatch 301 ^/katalog/navesy/drugie/navesy-v-moskve/.*$ /katalog/navesy-v-gorodakh/naves-iz-polikarbonata-v-g-moskve/
+RedirectMatch 301 ^/katalog/navesy/drugie/navesy-pryamye/.*$ /katalog/navesy/
+RedirectMatch 301 ^/katalog/navesy/drugie/navesy-uglovye/.*$ /katalog/navesy/
+RedirectMatch 301 ^/katalog/navesy/drugie/navesy-bokovye/.*$ /katalog/navesy/
+RedirectMatch 301 ^/katalog/navesy/drugie/navesy-vezdnye/.*$ /katalog/navesy/
+RedirectMatch 301 ^/katalog/navesy/drugie/.*$ /katalog/navesy/
 
 # --- Глобы (после точных) ---
 RedirectMatch 301 ^/katalog/kozyrki/.*$ /katalog/navesy/navesy-dlya-dachi/

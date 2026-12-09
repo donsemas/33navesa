@@ -1,0 +1,146 @@
+---
+import Header from "../../../../components/Header.astro"
+import Sidebar from "../../../../components/Sidebar.astro";
+import Footer from "../../../../components/Footer.astro";
+import "../../../../styles/base.css";
+const title = "Пристроенные навесы к дому - цена под ключ в Москве и МО";
+const description = "Пристроенные (пристенные) навесы: 3x6 м от 122 400 ₽, 4x6 м от 163 200 ₽, от 6800 ₽/м². Поликарбонат 8 мм, замер 0 ₽, монтаж за 1 день, гарантия 10 лет.";
+const canonical = "https://33navesa.ru/katalog/navesy/pristroennye-navesy/";
+const ldJson = "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"CollectionPage\", \"@id\": \"https://33navesa.ru/katalog/navesy/pristroennye-navesy/\", \"url\": \"https://33navesa.ru/katalog/navesy/pristroennye-navesy/\", \"name\": \"Пристроенные навесы к дому - цена под ключ в Москве и МО\", \"isPartOf\": {\"@id\": \"/#website\"}, \"primaryImageOfPage\": {\"@id\": \"https://33navesa.ru/katalog/navesy/pristroennye-navesy/#primaryimage\"}, \"image\": {\"@id\": \"https://33navesa.ru/katalog/navesy/pristroennye-navesy/#primaryimage\"}, \"thumbnailUrl\": \"/uploads/2021/05/pristennye-navesy.webp\", \"description\": \"Пристроенные (пристенные) навесы: 3x6 м от 122 400 ₽, 4x6 м от 163 200 ₽, от 6800 ₽/м². Поликарбонат 8 мм, замер 0 ₽, монтаж за 1 день, гарантия 10 лет.\", \"breadcrumb\": {\"@id\": \"https://33navesa.ru/katalog/navesy/pristroennye-navesy/#breadcrumb\"}, \"inLanguage\": \"ru-RU\"}, {\"@type\": \"ImageObject\", \"inLanguage\": \"ru-RU\", \"@id\": \"https://33navesa.ru/katalog/navesy/pristroennye-navesy/#primaryimage\", \"url\": \"/uploads/2021/05/pristennye-navesy.webp\", \"contentUrl\": \"/uploads/2021/05/pristennye-navesy.webp\", \"width\": 800, \"height\": 500}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://33navesa.ru/katalog/navesy/pristroennye-navesy/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Каталог\", \"item\": \"/katalog/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Навесы\", \"item\": \"/katalog/navesy/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Пристроенные навесы\"}]}, {\"@type\": \"WebSite\", \"@id\": \"/#website\", \"url\": \"/\", \"name\": \"Фабрика навесов\", \"description\": \"\", \"inLanguage\": \"ru-RU\"}]}";
+const faqJson = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Сколько стоит пристроенный навес?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"От 6800 ₽/м² под ключ: 3x6 м — от 122 400 ₽, 4x6 м — от 163 200 ₽, 6x6 м — от 244 800 ₽. В цену входят каркас, поликарбонат 8 мм, крепёж, бетонирование стоек и монтаж. Замер по Москве и области — 0 ₽.\"}}, {\"@type\": \"Question\", \"name\": \"Чем пристроенный навес отличается от отдельностоящего?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"У пристроенного одна сторона опирается на стену дома, бани или гаража, а не на стойки. За счёт этого он дешевле отдельностоящего на 10-15% и не требует места под опоры у стены.\"}}, {\"@type\": \"Question\", \"name\": \"«Пристроенный» и «пристенный» — это одно и то же?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, это синонимы. В поиске встречаются оба слова, конструкция одна: навес, примыкающий к стене здания. Поэтому мы сделали одну страницу на оба запроса.\"}}, {\"@type\": \"Question\", \"name\": \"К каким стенам можно крепить навес?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"К кирпичу, газоблоку, брусу и каркасным стенам — крепление подбираем под материал. Если стена старая или тонкая, часть нагрузки переносим на стойки, чтобы не тревожить кладку.\"}}, {\"@type\": \"Question\", \"name\": \"Нужен ли уклон и куда уходит вода?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, навес ставим с уклоном от стены, чтобы вода и снег уходили в сторону участка, а не к фундаменту дома. Угол замерщик подбирает по месту — он зависит от ширины навеса и высоты стены.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько времени занимает монтаж?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Один день, если площадка подготовлена и есть подъезд. Работаем ежедневно с 9:00 до 18:00, договор и смету оформляем на месте после замера.\"}}]}";
+---
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="theme-color" content="#F26522" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-120.png" sizes="120x120" type="image/png" />
+  <link rel="shortcut icon" href="/favicon.gif" type="image/gif" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:site_name" content="Фабрика навесов">
+  <meta property="og:image" content="https://33navesa.ru/uploads/2021/05/pristennye-navesy.webp">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <link rel="stylesheet" href="/wp-content/themes/naves/css/main.css" />
+  <link rel="stylesheet" href="/wp-content/themes/naves/style.css" />
+  <link rel="stylesheet" href="/wp-content/themes/naves/css/media.css" />
+  <script is:inline type="application/ld+json" set:html={ldJson} />
+  <script is:inline type="application/ld+json" set:html={faqJson} />
+<style>
+.cat-table{width:100%;border-collapse:collapse;margin:18px 0 8px;font-size:15px;}
+.cat-table th,.cat-table td{border:1px solid #e5e7eb;padding:10px 12px;text-align:left;}
+.cat-table th{background:#f3f4f6;font-weight:600;}
+.faq-price{background:#161616;color:#fff;border-radius:8px;padding:36px 32px;margin:28px 0 8px;}
+.faq-price h2{color:#fff;font-size:clamp(22px,3vw,34px);text-transform:uppercase;margin:0 0 8px;line-height:1.2;}
+.faq-price details{border-top:1px solid rgba(255,255,255,.18);}
+.faq-price details:last-of-type{border-bottom:1px solid rgba(255,255,255,.18);}
+.faq-price summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-size:17px;color:#fff;}
+.faq-price summary::-webkit-details-marker{display:none;}
+.faq-price summary::after{content:'+';font-size:28px;font-weight:300;line-height:1;flex-shrink:0;}
+.faq-price details[open] summary::after{content:'×';}
+.faq-price details p{color:#cfcfcf;margin:0 0 18px;max-width:640px;}
+</style>
+</head>
+<body>
+  <Header />
+  <div class="content">
+    <div class="container">
+      <div class="row">
+        <Sidebar currentCategory="dom" />
+        <main>
+
+          <div class="breadcrumbs" typeof="BreadcrumbList" vocab="http://schema.org/">
+            <span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" href="/" class="home"><span property="name">Главная</span></a><meta property="position" content="1"></span> &gt;
+            <span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" href="/katalog/" class="taxonomy category"><span property="name">Каталог</span></a><meta property="position" content="2"></span> &gt;
+            <span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" href="/katalog/navesy/" class="taxonomy category"><span property="name">Навесы</span></a><meta property="position" content="3"></span> &gt;
+            <span property="itemListElement" typeof="ListItem"><span property="name" class="archive taxonomy category current-item">Пристроенные навесы</span><meta property="url" content="https://33navesa.ru/katalog/navesy/pristroennye-navesy/"><meta property="position" content="4"></span>
+          </div>
+
+          <h1>Пристроенные навесы к дому</h1>
+          <p class="cat__offer">Пристроенный навес под ключ — <strong>от 81 600 ₽</strong> за 3x4 м. Одна сторона на стене, вторая на стойках: дешевле отдельностоящего на 10-15%, поликарбонат 8 мм, гарантия 10 лет.</p>
+
+          <div class="products__items row">
+                <div class="box">
+                    <div class="products__item">
+                        <div class="products__item-title"><a href="#chto">Пристроенный навес к дому</a></div>
+                        <div class="products__item-img"><a href="https://33navesa.ru/katalog/navesy/pristroennye-navesy/"><img width="400" height="250" src="/uploads/2021/05/pristennye-navesy.webp" alt="Пристроенный навес к дому" loading="lazy" decoding="async"></a></div>
+                    </div>
+                </div>
+                <div class="box">
+                    <div class="products__item">
+                        <div class="products__item-title"><a href="#razmery">Пристенный навес над входом</a></div>
+                        <div class="products__item-img"><a href="https://33navesa.ru/katalog/navesy/pristroennye-navesy/"><img width="400" height="250" src="/uploads/2021/05/navesy-pristennye.webp" alt="Пристенный навес над входом" loading="lazy" decoding="async"></a></div>
+                    </div>
+                </div>
+                <div class="box">
+                    <div class="products__item">
+                        <div class="products__item-title"><a href="#gde">Навес к стене над террасой</a></div>
+                        <div class="products__item-img"><a href="https://33navesa.ru/katalog/navesy/pristroennye-navesy/"><img width="400" height="250" src="/uploads/2021/05/navesy-dlja-terrasy-iz-polikarbonata.webp" alt="Навес к стене над террасой" loading="lazy" decoding="async"></a></div>
+                    </div>
+                </div>
+          </div>
+
+          <div class="cat__text">
+            <h2 id="chto">Что такое пристроенный навес</h2>
+            <p>Пристроенный (он же пристенный) навес — это конструкция, у которой одна сторона опирается на стену здания, а вторая стоит на стойках. Такой вариант закрывает вход, террасу, дорожку или машину у стены и при этом не занимает лишнюю площадь участка: опоры нужны только с одной стороны.</p>
+            <p>Стоимость — от 6800 ₽/м² под ключ. По сравнению с отдельностоящим навесом экономия 10-15%, потому что стоек и бетонирования вдвое меньше.</p>
+
+            <h2 id="razmery">Размеры и цены</h2>
+            <table class="cat-table">
+              <thead><tr><th>Задача</th><th>Размер</th><th>Площадь</th><th>Цена под ключ</th></tr></thead>
+              <tbody>
+        <tr><td>Навес над входом, крыльцом</td><td>3x4 м</td><td>12 м²</td><td>от 81 600 ₽</td></tr>
+        <tr><td>Навес над машиной у стены</td><td>3x6 м</td><td>18 м²</td><td>от 122 400 ₽</td></tr>
+        <tr><td>Навес над террасой, зоной отдыха</td><td>4x6 м</td><td>24 м²</td><td>от 163 200 ₽</td></tr>
+        <tr><td>Навес на две машины у стены</td><td>6x6 м</td><td>36 м²</td><td>от 244 800 ₽</td></tr>
+              </tbody>
+            </table>
+            <p>В каталоге есть готовые варианты 4x6 м (артикул NPS 100) и 7x9 м (артикул NPS 101). Точную смету даём после замера: он бесплатный и по Москве, и по области.</p>
+
+            <h2 id="konstrukciya">Как устроен навес</h2>
+            <p>Стойки — 100x100 мм, фермы — 40x25 мм, стойки бетонируем на 0,8 м. Покрытие — сотовый поликарбонат 8 мм на термошайбах или профнастил. Навес ставим с уклоном от стены, чтобы вода и снег уходили в сторону участка, а не к фундаменту.</p>
+            <p>Крепление к стене подбираем по материалу: кирпич, газоблок, брус, каркас. Если стена старая или тонкая, часть нагрузки переносим на стойки, чтобы не тревожить кладку.</p>
+
+            <h2 id="gde">Где ставим</h2>
+            <ul>
+              <li>У дома — над входом, крыльцом, террасой или вдоль стены под машину.</li>
+              <li>У бани — навес над входом и площадкой отдыха одним каркасом: <a href="/katalog/navesy/navesy-dlya-bani/">навесы для бани</a>.</li>
+              <li>У гаража или хозблока — укрытие для техники и дров: <a href="/katalog/navesy/navesy-dlya-drov-na-dachu/">навес для дров</a>.</li>
+            </ul>
+          </div>
+
+          <div class="faq-price">
+            <h2>Частые вопросы</h2>
+            <details open><summary>Сколько стоит пристроенный навес?</summary><p>От 6800 ₽/м² под ключ: 3x6 м — от 122 400 ₽, 4x6 м — от 163 200 ₽, 6x6 м — от 244 800 ₽. В цену входят каркас, поликарбонат 8 мм, крепёж, бетонирование стоек и монтаж. Замер по Москве и области — 0 ₽.</p></details>
+            <details><summary>Чем пристроенный навес отличается от отдельностоящего?</summary><p>У пристроенного одна сторона опирается на стену дома, бани или гаража, а не на стойки. За счёт этого он дешевле отдельностоящего на 10-15% и не требует места под опоры у стены.</p></details>
+            <details><summary>«Пристроенный» и «пристенный» — это одно и то же?</summary><p>Да, это синонимы. В поиске встречаются оба слова, конструкция одна: навес, примыкающий к стене здания. Поэтому мы сделали одну страницу на оба запроса.</p></details>
+            <details><summary>К каким стенам можно крепить навес?</summary><p>К кирпичу, газоблоку, брусу и каркасным стенам — крепление подбираем под материал. Если стена старая или тонкая, часть нагрузки переносим на стойки, чтобы не тревожить кладку.</p></details>
+            <details><summary>Нужен ли уклон и куда уходит вода?</summary><p>Да, навес ставим с уклоном от стены, чтобы вода и снег уходили в сторону участка, а не к фундаменту дома. Угол замерщик подбирает по месту — он зависит от ширины навеса и высоты стены.</p></details>
+            <details><summary>Сколько времени занимает монтаж?</summary><p>Один день, если площадка подготовлена и есть подъезд. Работаем ежедневно с 9:00 до 18:00, договор и смету оформляем на месте после замера.</p></details>
+          </div>
+
+          <div class="cat__text">
+            <h2>Что дальше</h2>
+            <p>Позвоните по телефону <a href="tel:+79051492388">+7 (905) 149-23-88</a> или оставьте заявку на <a href="/katalog/navesy/">странице каталога</a> — согласуем время замера. Работаем ежедневно с 9:00 до 18:00 по Москве и Московской области. Смежные разделы: <a href="/katalog/navesy/navesy-dlya-doma/">навесы для дома</a>, <a href="/katalog/navesy/navesy-dlya-terrasy/">навесы для террасы</a>, <a href="/katalog/navesy/kovanye-navesy/">кованые навесы</a>.</p>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  <Footer />
+</body>
+</html>

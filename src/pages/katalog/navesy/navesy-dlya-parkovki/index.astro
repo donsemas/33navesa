@@ -1,0 +1,159 @@
+---
+import Header from "../../../../components/Header.astro"
+import Sidebar from "../../../../components/Sidebar.astro";
+import Footer from "../../../../components/Footer.astro";
+import "../../../../styles/base.css";
+const title = "Навесы для парковки и автостоянки - цена под ключ в Москве и МО";
+const description = "Навес для парковки и автостоянки: 3x6 м на 1 машину от 122 400 ₽, 6x6 м на 2 машины от 244 800 ₽, от 6800 ₽/м². Замер 0 ₽, монтаж за 1 день, гарантия 10 лет.";
+const canonical = "https://33navesa.ru/katalog/navesy/navesy-dlya-parkovki/";
+const ldJson = "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"CollectionPage\", \"@id\": \"https://33navesa.ru/katalog/navesy/navesy-dlya-parkovki/\", \"url\": \"https://33navesa.ru/katalog/navesy/navesy-dlya-parkovki/\", \"name\": \"Навесы для парковки и автостоянки - цена под ключ в Москве и МО\", \"isPartOf\": {\"@id\": \"/#website\"}, \"primaryImageOfPage\": {\"@id\": \"https://33navesa.ru/katalog/navesy/navesy-dlya-parkovki/#primaryimage\"}, \"image\": {\"@id\": \"https://33navesa.ru/katalog/navesy/navesy-dlya-parkovki/#primaryimage\"}, \"thumbnailUrl\": \"/uploads/2021/05/navesy-dlja-parkovki.webp\", \"description\": \"Навес для парковки и автостоянки: 3x6 м на 1 машину от 122 400 ₽, 6x6 м на 2 машины от 244 800 ₽, от 6800 ₽/м². Замер 0 ₽, монтаж за 1 день, гарантия 10 лет.\", \"breadcrumb\": {\"@id\": \"https://33navesa.ru/katalog/navesy/navesy-dlya-parkovki/#breadcrumb\"}, \"inLanguage\": \"ru-RU\"}, {\"@type\": \"ImageObject\", \"inLanguage\": \"ru-RU\", \"@id\": \"https://33navesa.ru/katalog/navesy/navesy-dlya-parkovki/#primaryimage\", \"url\": \"/uploads/2021/05/navesy-dlja-parkovki.webp\", \"contentUrl\": \"/uploads/2021/05/navesy-dlja-parkovki.webp\", \"width\": 800, \"height\": 500}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://33navesa.ru/katalog/navesy/navesy-dlya-parkovki/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Каталог\", \"item\": \"/katalog/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Навесы\", \"item\": \"/katalog/navesy/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Навесы для парковки и автостоянки\"}]}, {\"@type\": \"WebSite\", \"@id\": \"/#website\", \"url\": \"/\", \"name\": \"Фабрика навесов\", \"description\": \"\", \"inLanguage\": \"ru-RU\"}]}";
+const faqJson = "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Сколько стоит навес для парковки на две машины?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Навес 6x6 м (36 м²) на две машины — от 244 800 ₽ под ключ по 6800 ₽/м², монтаж уже включён. Замер по Москве и области — 0 ₽, установка занимает один день, гарантия 10 лет.\"}}, {\"@type\": \"Question\", \"name\": \"Какие размеры нужны на 1, 2 и 4 машины?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ориентир — около 2,5x5,3 м на одно машино-место с запасом на открывание дверей. Отсюда рабочие размеры: на одну машину 3x6 м (18 м², от 122 400 ₽), на две 6x6 м (36 м², от 244 800 ₽), на три 6x9 м (54 м², от 367 200 ₽), на четыре 6x12 м (72 м², от 489 600 ₽).\"}}, {\"@type\": \"Question\", \"name\": \"Чем навес для парковки отличается от навеса для машины?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Конструкция та же. Разница в задаче: навес для машины — одно место у дома или на даче, навес для парковки и автостоянки — несколько мест, в том числе для гостевых машин. Поэтому считаем ширину кратно числу машин и добавляем зазоры между местами.\"}}, {\"@type\": \"Question\", \"name\": \"Нужен ли фундамент под навес для автостоянки?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Монолитная плита не нужна: стойки бетонируем на 0,8 м, этого достаточно для ветровой нагрузки. Если участок с уклоном или высокими грунтовыми водами, замерщик предложит точечные опоры глубже — решение фиксируем в смете.\"}}, {\"@type\": \"Question\", \"name\": \"Что лучше для парковки — односкатный или арочный навес?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Односкатный дешевле в монтаже и проще в уборке снега, арочный жёстче держит снеговую нагрузку и выглядит легче. Оба варианта делаем от 6800 ₽/м² под ключ, разница в стоимости каркаса — в пределах 10-15%.\"}}, {\"@type\": \"Question\", \"name\": \"Какой поликарбонат ставите и не пожелтеет ли он?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Сотовый поликарбонат 8 мм, крепление на термошайбы — без протечек и разрывов при перепадах температуры. Каркас: стойки 100x100, ферма 40x25. На каркас и покрытие даём гарантию 10 лет.\"}}]}";
+---
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="theme-color" content="#F26522" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-120.png" sizes="120x120" type="image/png" />
+  <link rel="shortcut icon" href="/favicon.gif" type="image/gif" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:site_name" content="Фабрика навесов">
+  <meta property="og:image" content="https://33navesa.ru/uploads/2021/05/navesy-dlja-parkovki.webp">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <link rel="stylesheet" href="/wp-content/themes/naves/css/main.css" />
+  <link rel="stylesheet" href="/wp-content/themes/naves/style.css" />
+  <link rel="stylesheet" href="/wp-content/themes/naves/css/media.css" />
+  <script is:inline type="application/ld+json" set:html={ldJson} />
+  <script is:inline type="application/ld+json" set:html={faqJson} />
+<style>
+.park-table{width:100%;border-collapse:collapse;margin:18px 0 8px;font-size:15px;}
+.park-table th,.park-table td{border:1px solid #e5e7eb;padding:10px 12px;text-align:left;}
+.park-table th{background:#f3f4f6;font-weight:600;}
+.faq-price{background:#161616;color:#fff;border-radius:8px;padding:36px 32px;margin:28px 0 8px;}
+.faq-price h2{color:#fff;font-size:clamp(22px,3vw,34px);text-transform:uppercase;margin:0 0 8px;line-height:1.2;}
+.faq-price details{border-top:1px solid rgba(255,255,255,.18);}
+.faq-price details:last-of-type{border-bottom:1px solid rgba(255,255,255,.18);}
+.faq-price summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-size:17px;color:#fff;}
+.faq-price summary::-webkit-details-marker{display:none;}
+.faq-price summary::after{content:'+';font-size:28px;font-weight:300;line-height:1;flex-shrink:0;}
+.faq-price details[open] summary::after{content:'×';}
+.faq-price details p{color:#cfcfcf;margin:0 0 18px;max-width:640px;}
+</style>
+</head>
+<body>
+  <Header />
+  <div class="content">
+    <div class="container">
+      <div class="row">
+        <Sidebar currentCategory="avto" />
+        <main>
+
+          <div class="breadcrumbs" typeof="BreadcrumbList" vocab="http://schema.org/">
+            <span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" href="/" class="home"><span property="name">Главная</span></a><meta property="position" content="1"></span> &gt;
+            <span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" href="/katalog/" class="taxonomy category"><span property="name">Каталог</span></a><meta property="position" content="2"></span> &gt;
+            <span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" href="/katalog/navesy/" class="taxonomy category"><span property="name">Навесы</span></a><meta property="position" content="3"></span> &gt;
+            <span property="itemListElement" typeof="ListItem"><span property="name" class="archive taxonomy category current-item">Парковка и автостоянка</span><meta property="url" content="/katalog/navesy/navesy-dlya-parkovki/"><meta property="position" content="4"></span>
+          </div>
+
+          <h1>Навесы для парковки и автостоянки</h1>
+          <p class="cat__offer">Купить навес для парковки или автостоянки под ключ — <strong>от 122 400 ₽</strong> за 3x6 м на одну машину и <strong>от 244 800 ₽</strong> за 6x6 м на две. Замер бесплатно, монтаж за один день, гарантия 10 лет.</p>
+
+          <div class="products__items row">
+                <div class="box">
+                    <div class="products__item">
+                        <div class="products__item-title"><a href="#razmery">Навес для парковки на одну машину</a></div>
+                        <div class="products__item-img"><a href="/katalog/navesy/navesy-dlya-parkovki/"><img width="400" height="250" src="/uploads/2021/05/navesy-dlja-parkovki.webp" alt="Навес для парковки на одну машину" loading="lazy" decoding="async"></a></div>
+                    </div>
+                </div>
+                <div class="box">
+                    <div class="products__item">
+                        <div class="products__item-title"><a href="#razmery">Навес для автостоянки</a></div>
+                        <div class="products__item-img"><a href="/katalog/navesy/navesy-dlya-parkovki/"><img width="400" height="250" src="/uploads/2021/05/navesy-dlja-avtostojanki.webp" alt="Навес для автостоянки" loading="lazy" decoding="async"></a></div>
+                    </div>
+                </div>
+                <div class="box">
+                    <div class="products__item">
+                        <div class="products__item-title"><a href="#gde">Навес над парковкой у дома</a></div>
+                        <div class="products__item-img"><a href="/katalog/navesy/navesy-dlya-parkovki/"><img width="400" height="250" src="/uploads/2021/05/navesy-nad-parkovkoj.webp" alt="Навес над парковкой у дома" loading="lazy" decoding="async"></a></div>
+                    </div>
+                </div>
+                <div class="box">
+                    <div class="products__item">
+                        <div class="products__item-title"><a href="#razmery">Навес на две машины</a></div>
+                        <div class="products__item-img"><a href="/katalog/navesy/navesy-dlya-parkovki/"><img width="400" height="250" src="/uploads/2021/05/navesy-pod-2-mashiny.webp" alt="Навес на две машины" loading="lazy" decoding="async"></a></div>
+                    </div>
+                </div>
+                <div class="box">
+                    <div class="products__item">
+                        <div class="products__item-title"><a href="#razmery">Навес на три-четыре машины</a></div>
+                        <div class="products__item-img"><a href="/katalog/navesy/navesy-dlya-parkovki/"><img width="400" height="250" src="/uploads/2021/05/navesy-pod-dve-mashiny.webp" alt="Навес на три-четыре машины" loading="lazy" decoding="async"></a></div>
+                    </div>
+                </div>
+          </div>
+
+          <div class="cat__text">
+            <h2 id="pochemu">Зачем навес на парковку</h2>
+            <p>Навес закрывает машины от града, снега, дождя и солнца, но, в отличие от гаража, не занимает полезную площадь и не требует ворот: подъезд свободный, выезд в любую погоду. Для участка это самое дешёвое капитальное укрытие на несколько машино-мест — от 6800 ₽/м² под ключ, вместе с каркасом, покрытием и монтажом.</p>
+            <p>Каркас — сталь: стойки 100x100 мм, фермы 40x25 мм, стойки бетонируем на 0,8 м. Покрытие — сотовый поликарбонат 8 мм на термошайбах (светлый, не нагревается) или профнастил (глухой, дешевле на 10-15%). Гарантия на конструкцию — 10 лет.</p>
+
+            <h2 id="razmery">Размеры и цены навесов для парковки</h2>
+            <p>Ширину считаем кратно числу машин: одно место — около 2,5x5,3 м с запасом на открывание дверей, между местами оставляем зазор. Готовые размеры и стоимость под ключ:</p>
+            <table class="park-table">
+              <thead><tr><th>Мест</th><th>Размер</th><th>Площадь</th><th>Цена под ключ</th></tr></thead>
+              <tbody>
+        <tr><td>1 машина</td><td>3x6 м</td><td>18 м²</td><td>от 122 400 ₽</td></tr>
+        <tr><td>2 машины</td><td>6x6 м</td><td>36 м²</td><td>от 244 800 ₽</td></tr>
+        <tr><td>3 машины</td><td>6x9 м</td><td>54 м²</td><td>от 367 200 ₽</td></tr>
+        <tr><td>4 машины</td><td>6x12 м</td><td>72 м²</td><td>от 489 600 ₽</td></tr>
+              </tbody>
+            </table>
+            <p>Цена включает каркас, покрытие, крепёж, бетонирование стоек, доставку до 50 км от МКАД и монтаж. Точную смету даём после замера: он бесплатный и по Москве, и по области.</p>
+
+            <h2 id="gde">Где ставим навесы для автостоянок</h2>
+            <p>Частный дом и дача — парковка на 2-4 машины рядом с въездом. Участок в СНТ — навес на 1-2 места, чтобы не занимать площадь под сад. Гостевые места у дома или коттеджа — конструкция без привязки к зданию, её можно перенести при перепланировке участка. Для предприятий делаем навесы на 6-12 машин по тому же принципу — считается площадью.</p>
+
+            <h2 id="konstrukcii">Какой формы делают навес для автостоянки</h2>
+            <ul>
+              <li><strong>Односкатный</strong> — самый доступный, вода и снег уходят в одну сторону, удобно чистить. Чаще всего выбирают для парковки у забора или вдоль стены.</li>
+              <li><strong>Арочный</strong> — жёстче держит снег, выглядит легче, хорошо смотрится на въезде. Дороже односкатного в пределах 10-15%.</li>
+              <li><strong>Двухскатный</strong> — симметричный, прочный на снеговой нагрузке, подходит, когда навес виден с улицы и должен сочетаться с домом.</li>
+            </ul>
+            <p>Подробнее: <a href="/katalog/navesy/odnoskatnye-navesy/">односкатные навесы</a>, <a href="/katalog/navesy/arochnye-navesy/">арочные</a>, <a href="/katalog/navesy/dvuhskatnye-navesy/">двухскатные</a>, <a href="/katalog/navesy/razmery/">все размеры</a>.</p>
+          </div>
+
+          <div class="faq-price">
+            <h2>Частые вопросы про навесы для парковки</h2>
+            <details open><summary>Сколько стоит навес для парковки на две машины?</summary><p>Навес 6x6 м (36 м²) на две машины — от 244 800 ₽ под ключ по 6800 ₽/м², монтаж уже включён. Замер по Москве и области — 0 ₽, установка занимает один день, гарантия 10 лет.</p></details>
+            <details><summary>Какие размеры нужны на 1, 2 и 4 машины?</summary><p>Ориентир — около 2,5x5,3 м на одно машино-место с запасом на открывание дверей. Отсюда рабочие размеры: на одну машину 3x6 м (18 м², от 122 400 ₽), на две 6x6 м (36 м², от 244 800 ₽), на три 6x9 м (54 м², от 367 200 ₽), на четыре 6x12 м (72 м², от 489 600 ₽).</p></details>
+            <details><summary>Чем навес для парковки отличается от навеса для машины?</summary><p>Конструкция та же. Разница в задаче: навес для машины — одно место у дома или на даче, навес для парковки и автостоянки — несколько мест, в том числе для гостевых машин. Поэтому считаем ширину кратно числу машин и добавляем зазоры между местами.</p></details>
+            <details><summary>Нужен ли фундамент под навес для автостоянки?</summary><p>Монолитная плита не нужна: стойки бетонируем на 0,8 м, этого достаточно для ветровой нагрузки. Если участок с уклоном или высокими грунтовыми водами, замерщик предложит точечные опоры глубже — решение фиксируем в смете.</p></details>
+            <details><summary>Что лучше для парковки — односкатный или арочный навес?</summary><p>Односкатный дешевле в монтаже и проще в уборке снега, арочный жёстче держит снеговую нагрузку и выглядит легче. Оба варианта делаем от 6800 ₽/м² под ключ, разница в стоимости каркаса — в пределах 10-15%.</p></details>
+            <details><summary>Какой поликарбонат ставите и не пожелтеет ли он?</summary><p>Сотовый поликарбонат 8 мм, крепление на термошайбы — без протечек и разрывов при перепадах температуры. Каркас: стойки 100x100, ферма 40x25. На каркас и покрытие даём гарантию 10 лет.</p></details>
+          </div>
+
+          <div class="cat__text">
+            <h2>Что дальше</h2>
+            <p>Позвоните по телефону <a href="tel:+79051492388">+7 (905) 149-23-88</a> или оставьте заявку на <a href="/katalog/navesy/">странице каталога</a> — согласуем время замера. Работаем ежедневно с 9:00 до 18:00 по Москве и Московской области. Смежные разделы: <a href="/katalog/navesy/navesy-dlya-mashin/">навес для машины</a>, <a href="/katalog/navesy/navesy-dlya-dachi/">навесы для дачи</a>, <a href="/katalog/navesy/navesy-dlya-doma/">навесы для дома</a>, <a href="/katalog/navesy/metallicheskie-navesy/">металлические навесы</a>.</p>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  <Footer />
+</body>
+</html>
