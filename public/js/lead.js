@@ -21,11 +21,14 @@
     ];
     if (p.email) lines.push("✉️ " + p.email);
     if (p.message) lines.push("💬 " + p.message);
-    fetch("https://api.telegram.org/bot" + TG_TOKEN + "/sendMessage", {
+    // Возвращаем промис: заявка считается доставленной, если Telegram ответил ok.
+    return fetch("https://api.telegram.org/bot" + TG_TOKEN + "/sendMessage", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ chat_id: TG_CHAT, text: lines.join("\n") })
-    }).catch(function () {});
+    }).then(function (r) { return r.json(); })
+      .then(function (j) { return !!(j && j.ok); })
+      .catch(function () { return false; });
   }
 
   // Отправка цели в Яндекс.Метрику (безопасно: если счётчик не загружен — молча пропускаем).
@@ -190,27 +193,21 @@
         return;
       }
       if (submitBtn) { submitBtn.disabled = true; submitBtn.value = "Отправляем..."; }
-      fetch(ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload(d))
-      }).then(function (r) {
-        return r.json().then(function (j) { return { s: r.status, j: j }; });
-      }).then(function (res) {
-        if (res.j && res.j.success) {
-          trackGoal("submit");
-          sendToTelegram(payload(d));
-          closeModal();
-          form.reset();
-          if (submitBtn) { submitBtn.disabled = false; submitBtn.value = submitBtn.getAttribute("data-label") || "Отправить"; }
-          showThanks();
-        } else {
-          if (submitBtn) { submitBtn.disabled = false; submitBtn.value = "Отправить"; }
-          formError(form, "Не получилось отправить. Позвоните нам: +7 (905) 149-23-88");
-        }
-      }).catch(function () {
-        if (submitBtn) { submitBtn.disabled = false; submitBtn.value = "Отправить"; }
-        formError(form, "Нет связи с сервером. Позвоните нам: +7 (905) 149-23-88");
+      // Порядок важен: первым идёт Telegram (не зависит от домена-отправителя),
+      // письмо через Web3Forms — дубль, без ожидания ответа.
+      var pl = payload(d);
+      trackGoal("submit");
+      try {
+        fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(pl)
+        }).then(function (r) { return r.json(); }).then(function () {}).catch(function () {});
+      } catch (e) {}
+      Promise.resolve(sendToTelegram(pl)).then(function (okSent) {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.value = submitBtn.getAttribute("data-label") || "Отправить"; }
+        if (okSent) { closeModal(); form.reset(); showThanks(); }
+        else { formError(form, "Не получилось отправить. Позвоните нам: +7 (905) 149-23-88"); }
       });
     });
   }

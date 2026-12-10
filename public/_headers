@@ -1,0 +1,4 @@
+# Cloudflare Pages: заголовки для копии на 33navesa.pages.dev.
+# На основном сайте (Apache/Masterhost) файл игнорируется — там работает .htaccess.
+/*
+  X-Robots-Tag: noindex, follow

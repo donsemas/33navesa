@@ -29,7 +29,7 @@ export default defineConfig({
     // страницы-заглушки редиректов и /offline/ — не для индекса
     filter: (page) => {
       const p = new URL(page).pathname;
-      return !p.includes("/offline/") && !REDIRECT_STUBS.some((s) => p === s || p.startsWith(s));
+      return !p.includes("/offline/") && !REDIRECT_STUBS.includes(p);
     },
   })],
   trailingSlash: "always",

@@ -244,3 +244,6 @@
 /katalog/navesy/drugie/navesy-bokovye/*	/katalog/navesy/	301
 /katalog/navesy/drugie/navesy-vezdnye/*	/katalog/navesy/	301
 /katalog/navesy/drugie/*	/katalog/navesy/	301
+
+# --- Каталог -> Навесы (09.12.2026) ---
+/katalog/	/katalog/navesy/	301

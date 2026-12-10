@@ -295,6 +295,9 @@ RedirectMatch 301 ^/katalog/navesy/drugie/navesy-bokovye/.*$ /katalog/navesy/
 RedirectMatch 301 ^/katalog/navesy/drugie/navesy-vezdnye/.*$ /katalog/navesy/
 RedirectMatch 301 ^/katalog/navesy/drugie/.*$ /katalog/navesy/
 
+# --- Каталог убран как отдельный хаб 09.12.2026: единственная товарная линия — навесы ---
+RedirectMatch 301 ^/katalog/?$ /katalog/navesy/
+
 # --- Глобы (после точных) ---
 RedirectMatch 301 ^/katalog/kozyrki/.*$ /katalog/navesy/navesy-dlya-dachi/
 RedirectMatch 301 ^/katalog/navesy/navesy-iz-polikarbonata/.+$ /zakazat-naves-iz-polikarbonata/
