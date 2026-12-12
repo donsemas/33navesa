@@ -1,0 +1,50 @@
+name: Deploy to IHC
+
+# Цепочка: push в main -> GitHub Actions собирает Astro -> выгрузка dist/ на IHC (/www/33navesa.ru)
+# Секреты (Settings -> Secrets and variables -> Actions):
+#   IHC_FTP_HOST, IHC_FTP_USER, IHC_FTP_PASS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-ihc-33navesa
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Проверки сборки
+        run: |
+          node scripts/check-links.cjs
+          node scripts/check-redirects.cjs
+
+      - name: Deploy dist/ -> /www/33navesa.ru
+        run: python3 scripts/ftp_deploy.py
+        env:
+          FTP_HOST: ${{ secrets.IHC_FTP_HOST }}
+          FTP_USER: ${{ secrets.IHC_FTP_USER }}
+          FTP_PASS: ${{ secrets.IHC_FTP_PASS }}
+          REMOTE_DIR: /www/33navesa.ru
+
+      - name: Remove deleted files from remote (FTP)
+        run: python3 scripts/ftp_delete_paths.py
+        env:
+          FTP_HOST: ${{ secrets.IHC_FTP_HOST }}
+          FTP_USER: ${{ secrets.IHC_FTP_USER }}
+          FTP_PASS: ${{ secrets.IHC_FTP_PASS }}
+          REMOTE_DIR: /www/33navesa.ru

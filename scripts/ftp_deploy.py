@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Деплой dist/ на Masterhost по FTP (CI). Параметры из env:
-FTP_HOST, FTP_USER, FTP_PASS, REMOTE_DIR (например /33navesa.ru/www).
+FTP_HOST, FTP_USER, FTP_PASS, REMOTE_DIR (например /www/33navesa.ru).
 
 Оптимизации:
 - параллельная заливка (DEPLOY_THREADS потоков, по умолчанию 10);
@@ -25,7 +25,7 @@ HOST = os.environ.get("FTP_HOST", "")
 USER = os.environ.get("FTP_USER", "")
 PWD = os.environ.get("FTP_PASS", "")
 LOCAL = os.path.abspath("dist")
-REMOTE = os.environ.get("REMOTE_DIR", "/33navesa.ru/www")
+REMOTE = os.environ.get("REMOTE_DIR", "/www/33navesa.ru")
 MANIFEST = os.environ.get(
     "MANIFEST_FILE",
     os.path.join(os.path.dirname(os.path.abspath(__file__)), ".deploy-manifest.json"),

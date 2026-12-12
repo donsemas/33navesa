@@ -13,7 +13,7 @@ from ftplib import FTP
 HOST = os.environ.get("FTP_HOST", "")
 USER = os.environ.get("FTP_USER", "")
 PWD = os.environ.get("FTP_PASS", "")
-REMOTE = os.environ.get("REMOTE_DIR", "/33navesa.ru/www").rstrip("/")
+REMOTE = os.environ.get("REMOTE_DIR", "/www/33navesa.ru").rstrip("/")
 LIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "delete_paths.txt")
 
 if not (HOST and USER and PWD):

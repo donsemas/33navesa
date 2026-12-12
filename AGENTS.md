@@ -2,7 +2,7 @@
 
 ## Стек / деплой
 - Статический каталог + лидогенерация: навесы/беседки/заборы, блог, калькулятор цен, формы.
-- Деплой: push → `main` → GitHub Actions (`deploy-masterhost.yml`) → сборка → FTP в `33navesa.ru/www` (Masterhost).
+- Деплой: push → `main` → GitHub Actions (`deploy-ihc.yml`) → сборка → FTP в `/www/33navesa.ru` (IHC, `p1086552.ftp.ihc.ru`, секреты `IHC_FTP_*`).
 - Команды: `npm run dev` · `npm run build` (~40 c) · `npm run preview`.
 - Проверки вручную: `node scripts/check-links.cjs`, `node scripts/check-redirects.cjs`. Тестов/линта нет — не запускать.
 
