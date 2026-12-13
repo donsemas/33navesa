@@ -21,6 +21,13 @@ RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
+# Несуществующие адреса — честный 410 (хостинг иначе отдаёт 301 на /404.html).
+# На IHC/LiteSpeed без этого правила любой мусорный URL получает 301 на /404.html,
+# а тот отвечает 200 — для поиска это мягкие 404 и мусор в индексе.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ - [G,L]
+
 # Своя страница 404
 ErrorDocument 404 /404.html
 
