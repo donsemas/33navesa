@@ -11,6 +11,15 @@ RewriteRule ^\.well-known/acme-challenge/ - [L]
 # Фронт Masterhost терминирует TLS и проксирует на Apache по http — для Apache
 # %{HTTPS} всегда off, поэтому различаем по заголовку X-Forwarded-Port:
 # 443 = клиент пришёл по https, 80 = по http (проверено 28.11.2026).
+# Несуществующие адреса — честный 410 (хостинг иначе отдаёт 301 на /404.html).
+# На IHC/LiteSpeed без этого правила любой мусорный URL получает 301 на /404.html,
+# а тот отвечает 200 — для поиска это мягкие 404 и мусор в индексе.
+# Стоит ДО переадресации на https: она отдают мусор раньше,
+# а если он попал туда, обратно не возвращается.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ - [G,L]
+
 RewriteCond %{HTTP:X-Forwarded-Port} !=443 [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
@@ -21,12 +30,6 @@ RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
-# Несуществующие адреса — честный 410 (хостинг иначе отдаёт 301 на /404.html).
-# На IHC/LiteSpeed без этого правила любой мусорный URL получает 301 на /404.html,
-# а тот отвечает 200 — для поиска это мягкие 404 и мусор в индексе.
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ - [G,L]
 
 # Своя страница 404
 ErrorDocument 404 /404.html
