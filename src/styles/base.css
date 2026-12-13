@@ -43,6 +43,24 @@ html, body { background-color: #f2f2f4; }
 /* Конверсионный сайдбар — в потоке страницы */
 aside.conv-sidebar { padding-top: 20px; }
 .conv-fixed { position: static; width: 100%; }
+
+/* Липкий сайдбар на десктопе: держится у верха окна при прокрутке.
+   Если блоков станет больше высоты экрана — прокручивается внутри себя. */
+@media (min-width: 1200px) {
+  .row:has(> aside.conv-sidebar) { align-items: flex-start; }
+  aside.conv-sidebar { align-self: flex-start; position: sticky; top: 0; }
+  .conv-fixed {
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .conv-fixed::-webkit-scrollbar { width: 6px; }
+  .conv-fixed::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+  .conv-fixed::-webkit-scrollbar-track { background: transparent; }
+}
 .conv-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
 .conv-title { font-weight: 700; font-size: 16px; margin-bottom: 10px; }
 .conv-label { display: block; font-size: 13px; color: #4b5563; }
