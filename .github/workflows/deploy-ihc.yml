@@ -40,6 +40,7 @@ jobs:
           FTP_USER: ${{ secrets.IHC_FTP_USER }}
           FTP_PASS: ${{ secrets.IHC_FTP_PASS }}
           REMOTE_DIR: /www/33navesa.ru
+          DEPLOY_THREADS: "3"
 
       - name: Remove deleted files from remote (FTP)
         run: python3 scripts/ftp_delete_paths.py

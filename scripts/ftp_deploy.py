@@ -30,7 +30,7 @@ MANIFEST = os.environ.get(
     "MANIFEST_FILE",
     os.path.join(os.path.dirname(os.path.abspath(__file__)), ".deploy-manifest.json"),
 )
-THREADS = int(os.environ.get("DEPLOY_THREADS", "10"))
+THREADS = int(os.environ.get("DEPLOY_THREADS", "3"))
 
 if not (HOST and USER and PWD):
     print("Нет FTP_HOST/FTP_USER/FTP_PASS в окружении")
