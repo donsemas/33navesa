@@ -40,6 +40,30 @@ if not os.path.isdir(LOCAL):
     sys.exit(1)
 
 
+def connect_with_retry(attempts=5, delay=12):
+    """Подключение к FTP с повторами. 530/421/таймауты — временные сбои,
+    лечатся повторной попыткой. Возвращает FTP или None."""
+    last = None
+    for i in range(1, attempts + 1):
+        ftp = FTP()
+        try:
+            ftp.connect(HOST, 21, timeout=40)
+            ftp.login(USER, PWD)
+            ftp.set_pasv(True)
+            return ftp
+        except Exception as exc:
+            last = exc
+            try:
+                ftp.close()
+            except Exception:
+                pass
+            print("Подключение к FTP: попытка %d/%d не удалась: %s" % (i, attempts, exc))
+            if i < attempts:
+                time.sleep(delay * i)
+    print("Не удалось подключиться к FTP после %d попыток: %s" % (attempts, last))
+    return None
+
+
 def remote_index(ftp):
     """{путь: размер} всех файлов под REMOTE (полный скан сервера)."""
     idx = {}
@@ -99,13 +123,17 @@ def upload_task(ftp, task):
 
 
 def worker(q, errors, counters):
-    ftp = FTP()
-    try:
-        ftp.connect(HOST, 21, timeout=40)
-        ftp.login(USER, PWD)
-        ftp.set_pasv(True)
-    except Exception as exc:
-        print("Фоновое соединение не удалось:", exc)
+    ftp = connect_with_retry()
+    if ftp is None:
+        # соединение не удалось — все задачи этого потока считаем ошибками
+        while True:
+            try:
+                task = q.get_nowait()
+            except queue.Empty:
+                break
+            errors.append(("err", task[2], "не удалось подключиться к FTP"))
+            counters["failures"] += 1
+            q.task_done()
         return
     while True:
         try:
@@ -163,14 +191,10 @@ def main():
 
     if not manifest:
         print("Индексирую удалённые файлы (первый запуск / --rescan)...")
-        ftp0 = FTP()
-        try:
-            ftp0.connect(HOST, 21, timeout=40)
-            ftp0.login(USER, PWD)
-        except Exception as exc:
-            print("Не удалось подключиться к FTP:", exc)
+        ftp0 = connect_with_retry()
+        if ftp0 is None:
+            print("Не удалось подключиться к FTP — деплой отменён")
             sys.exit(1)
-        ftp0.set_pasv(True)
         manifest = remote_index(ftp0)
         print("На сервере уже:", len(manifest), "файлов")
         try:
