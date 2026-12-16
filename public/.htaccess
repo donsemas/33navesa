@@ -35,6 +35,8 @@ RewriteRule ^ - [L]
 ErrorDocument 404 /404.html
 
 # --- Точные 301 (старый WordPress / дубли) ---
+Redirect 301 /blog/besedki-iz-polikarbonata/ /blog/
+Redirect 301 /naves-iz-polikarbonata-svoimi-rukami/ /blog/naves-iz-polikarbonata-svoimi-rukami/
 Redirect 301 /404/ /
 Redirect 301 /dlya-dachi/ /katalog/navesy/navesy-dlya-dachi/
 Redirect 301 /kak-zakazat/na-konstrukcii-e/ /kak-zakazat/
