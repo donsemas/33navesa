@@ -103,3 +103,4 @@
 - [x] Удалена осиротевшая картинка козырьков uploads/2021/05/navesy-iz-polikarbonata-dlja-dachi-nad-krylcom.webp (не использовалась нигде) (03.12.2026)
 
 - [ ] Верификация Google Search Console: HTML-файл добавлен, ждать Verify после деплоя
+- [ ] /cena/: прайс-таблица + Title (готово локально, ждёт пуша); .htaccess RewriteRule для /blog/besedki-iz-polikarbonata/

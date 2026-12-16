@@ -7,6 +7,10 @@ RewriteEngine On
 # ACME http-01: проверочные файлы отдавать без редиректа на HTTPS
 RewriteRule ^\.well-known/acme-challenge/ - [L]
 
+# Редирект удалённой статьи про беседки: на хостинге остался физический каталог,
+# LiteSpeed отдаёт 403 раньше Redirect 301 — перехватываем RewriteRule до проверки файлов.
+RewriteRule ^blog/besedki-iz-polikarbonata/?$ /blog/ [R=301,L]
+
 # HTTPS + без www (каноника: https://33navesa.ru)
 # Фронт Masterhost терминирует TLS и проксирует на Apache по http — для Apache
 # %{HTTPS} всегда off, поэтому различаем по заголовку X-Forwarded-Port:
